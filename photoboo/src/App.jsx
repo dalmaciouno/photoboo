@@ -74,7 +74,7 @@ export default function App() {
           {BOOTH_NAME}
         </span>
         <span className="text-xs font-bold px-2.5 py-1 bg-yellow-300 border-2 border-zinc-900">
-          100% PRIVATE • NO UPLOADS
+          by UNO
         </span>
       </header>
 
@@ -83,10 +83,10 @@ export default function App() {
         {step === "landing" && (
           <div className="max-w-xl bg-white border-4 border-zinc-900 shadow-[10px_10px_0px_#18181B] p-6 md:p-10 space-y-6">
             <div className="inline-block px-3 py-1 bg-cyan-300 border-2 border-zinc-900 font-['Silkscreen'] text-xs font-bold">
-              EST. 2004 // DIGITAL PHOTOBOOTH
+              DIGITAL PHOTOBOOTH
             </div>
             <h1 className="font-['Silkscreen'] text-3xl md:text-4xl font-bold leading-tight">
-              CLASSIC 1x4 PHOTO STRIPS IN YOUR BROWSER.
+              CLASSIC PHOTO STRIPS IN YOUR BROWSER.
             </h1>
             <p className="text-zinc-700 text-base">
               Strike 4 poses with your favorite people, style your shots with nostalgic Y2K filters, and save your custom strip as a high-res JPG or animated flipbook GIF.
@@ -262,7 +262,7 @@ export default function App() {
       </main>
 
       <footer className="max-w-4xl w-full mx-auto text-center text-xs text-zinc-600 pt-8">
-        Built with React + HTML5 Canvas • Client-Side Media Processing
+        Photoboo © 2026
       </footer>
     </div>
   );
