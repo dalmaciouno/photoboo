@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "npm --prefix photoboo run dev --"
+  },
   "dependencies": {
     "gifenc": "^1.0.3"
   }

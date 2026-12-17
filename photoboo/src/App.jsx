@@ -11,13 +11,13 @@ import {
 
 const STEPS = [
   { id: "pose", label: "Pose" },
-  { id: "tweak", label: "Tweak" },
+  { id: "edit", label: "Edit" },
   { id: "strip", label: "Strip" },
   { id: "export", label: "Save" },
 ];
 
 export default function App() {
-  const [step, setStep] = useState("welcome"); // welcome | pose | tweak | strip | export
+  const [step, setStep] = useState("welcome"); // welcome | pose | edit | strip | export
   const [showWhatsNew, setShowWhatsNew] = useState(() => shouldShowWhatsNew());
   const [muted, setMuted] = useState(false);
 
@@ -144,7 +144,7 @@ export default function App() {
     }
 
     setIsCapturing(false);
-    setStep("tweak");
+    setStep("edit");
   };
 
   const handleDownloadJpg = async () => {
@@ -205,8 +205,8 @@ export default function App() {
 
   const renderStripPreview = (compact = false) => (
     <div
-      className={`mx-auto rounded-lg p-3 shadow-lg border border-[#895129]/20 transition-all ${
-        compact ? "w-[170px]" : "w-[230px] sm:w-[250px]"
+      className={`mx-auto rounded-lg p-2.5 shadow-lg border border-[#895129]/20 transition-all ${
+        compact ? "w-[145px]" : "w-[230px] sm:w-[250px]"
       }`}
       style={activeDesign.previewStyle}
     >
@@ -281,7 +281,7 @@ export default function App() {
           PHOTOBOO &lt;3
         </p>
         <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-widest opacity-80">
-          ★ {dateLabel} ★
+          ❤︎ {dateLabel} ❤︎
         </p>
       </div>
     </div>
@@ -300,9 +300,9 @@ export default function App() {
             className="flex items-center gap-2 cursor-pointer"
           >
             <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#895129]">
-              photoboo<span className="text-sm align-top ml-0.5">★</span>
+              photoboo<span className="text-sm align-top ml-0.1"> ❤︎ </span>
             </span>
-            <span className="hidden sm:inline-block rounded-full border border-[#895129]/20 bg-white/70 px-2.5 py-0.5 text-[11px] font-medium text-[#895129]">
+            <span className="hidden sm:inline-block border-l border-[#895129]/25 pl-2.5 text-[11px] font-medium text-[#895129]">
               by UNO
             </span>
           </button>
@@ -313,16 +313,9 @@ export default function App() {
                 playClick(muted);
                 setShowWhatsNew(true);
               }}
-              className="rounded-full border border-[#895129]/25 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 transition-colors cursor-pointer"
+              className="border-b border-transparent px-2 py-1.5 text-xs font-semibold text-[#895129] hover:border-[#895129] transition-colors cursor-pointer"
             >
               What's New
-            </button>
-            <button
-              onClick={() => setMuted((m) => !m)}
-              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
-              className="rounded-full border border-[#895129]/25 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 transition-colors cursor-pointer"
-            >
-              {muted ? "🔇 SFX Off" : "🔊 SFX On"}
             </button>
           </div>
         </div>
@@ -378,69 +371,34 @@ export default function App() {
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-8 sm:px-6">
         {/* WELCOME */}
         {step === "welcome" && (
-          <div className="grid w-full items-center gap-10 md:grid-cols-2">
-            {/* Decorative Booth Visual */}
-            <div className="flex justify-center">
-              <div className="relative rounded-3xl border-2 border-[#895129]/20 bg-[#895129] p-6 shadow-xl">
-                <div className="rounded-xl bg-[#fefbea] px-6 py-2 text-center font-serif text-lg font-bold tracking-[0.2em] text-[#895129] shadow-inner">
-                  PHOTOS
-                </div>
-                <div className="mt-4 flex items-center gap-4">
-                  <div className="h-56 w-40 rounded-lg border-2 border-[#fefbea]/50 bg-gradient-to-br from-[#6b3c1b] via-[#895129] to-[#4f2b12] shadow-inner flex flex-col items-center justify-center text-[#fefbea]/80">
-                    <span className="text-3xl mb-2">★</span>
-                    <span className="text-[11px] font-semibold uppercase tracking-widest">
-                      1×4 Studio
-                    </span>
-                  </div>
-                  <div className="rounded-xl bg-[#fefbea] p-3 text-center text-[#895129] shadow">
-                    <p className="text-xs font-bold leading-relaxed">
-                      4 POSES
-                      <br />
-                      FILM FILTERS
-                      <br />
-                      JPG &amp; GIF
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Welcome Card */}
-            <div>
-              <span className="inline-block rounded-full bg-[#895129] px-5 py-2 font-serif text-xl sm:text-2xl font-bold text-[#fefbea] shadow-md -rotate-1">
-                Welcome to Photoboo!
-              </span>
-              <div className="mt-4 rounded-3xl border border-[#895129]/15 bg-white/75 p-6 shadow-sm space-y-3 text-sm leading-relaxed text-[#5c3d24]">
-                <p>
-                  A cozy photo booth moment whenever you feel like it. Strike 4
-                  poses, layer nostalgic film filters and effects, and pick a
-                  patterned strip design.
-                </p>
-                <p>
-                  Everything runs <strong className="text-[#895129]">directly in your browser</strong>—no accounts, no uploads, and completely private.
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="relative w-full">
+            <div className="max-w-xl md:pr-[220px]">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#895129]/60">
+                Your pocket photo booth
+              </p>
+              <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-[#895129] sm:text-5xl">
+                Make memories.
+                <br />
+                <span className="italic">Keep the strip.</span>
+              </h1>
+              <p className="mt-5 max-w-lg text-base leading-7 text-[#65482f]">
+                Four poses, a nostalgic filter, and an easiest way to capture your memories.
+              </p>
+              <div className="mt-7 flex items-center gap-4">
                 <button
                   onClick={() => {
                     playClick(muted);
                     setStep("pose");
                   }}
-                  className="rounded-full bg-[#895129] px-8 py-3.5 text-sm font-semibold text-[#fefbea] shadow-md hover:bg-[#70401f] active:scale-[0.98] transition-all cursor-pointer"
+                  className="bg-[#895129] px-7 py-3.5 text-sm font-semibold text-[#fefbea] shadow-[4px_4px_0_#d5a88c] transition-all hover:bg-[#70401f] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
                 >
-                  Enter Booth ★
-                </button>
-                <button
-                  onClick={() => {
-                    playClick(muted);
-                    setShowWhatsNew(true);
-                  }}
-                  className="rounded-full border border-[#895129]/30 bg-white/70 px-5 py-3.5 text-sm font-semibold text-[#895129] hover:bg-[#895129]/10 transition-colors cursor-pointer"
-                >
-                  See v2 Updates
+                  Enter Booth ❤︎
                 </button>
               </div>
+            </div>
+
+            <div className="mx-auto mt-8 rotate-[-3deg] transition-transform duration-300 hover:rotate-0 md:absolute md:right-[5.5rem] md:-top-6 md:mx-0 md:mt-0">
+              {renderStripPreview(true)}
             </div>
           </div>
         )}
@@ -448,8 +406,8 @@ export default function App() {
         {/* STEP 1: POSE / CAMERA */}
         {step === "pose" && (
           <div className="grid w-full items-start gap-8 md:grid-cols-[1fr_220px]">
-            <div className="rounded-3xl border border-[#895129]/15 bg-white/75 p-4 sm:p-5 shadow-sm">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#2c1a0e]">
+            <div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-y border-[#895129]/25 bg-[#2c1a0e]">
                 {cameraError ? (
                   <div className="flex h-full flex-col items-center justify-center p-6 text-center text-[#fefbea]">
                     <p className="text-sm leading-relaxed max-w-sm">
@@ -457,7 +415,7 @@ export default function App() {
                     </p>
                     <button
                       onClick={startCamera}
-                      className="mt-4 rounded-full bg-[#fefbea] px-5 py-2 text-xs font-semibold text-[#895129] cursor-pointer"
+                      className="mt-4 bg-[#fefbea] px-5 py-2 text-xs font-semibold text-[#895129] cursor-pointer"
                     >
                       Retry Camera
                     </button>
@@ -505,7 +463,7 @@ export default function App() {
                 <button
                   onClick={runFourShotSequence}
                   disabled={isCapturing || !!cameraError}
-                  className="rounded-full bg-[#895129] px-7 py-3 text-sm font-semibold text-[#fefbea] shadow-md hover:bg-[#70401f] disabled:opacity-50 transition-all cursor-pointer"
+                  className="bg-[#895129] px-7 py-3 text-sm font-semibold text-[#fefbea] hover:bg-[#70401f] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   {isCapturing ? "Striking poses..." : "Start 4 Shots"}
                 </button>
@@ -521,17 +479,17 @@ export default function App() {
           </div>
         )}
 
-        {/* STEP 2: TWEAK (FILTERS & EFFECTS) */}
-        {step === "tweak" && (
+        {/* STEP 2: EDIT (FILTERS & EFFECTS) */}
+        {step === "edit" && (
           <div className="grid w-full items-start gap-8 md:grid-cols-[1fr_1fr]">
             <div className="flex justify-center">{renderStripPreview()}</div>
 
-            <div className="rounded-3xl border border-[#895129]/15 bg-white/80 p-6 shadow-sm space-y-6">
+            <div className="space-y-7 border-t border-[#895129]/20 pt-6 md:border-l md:border-t-0 md:pt-0 md:pl-8">
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-[#895129]">
                   1. Choose Film Filter
                 </h2>
-                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-4">
                   {FILTERS.map((f) => (
                     <button
                       key={f.id}
@@ -539,10 +497,10 @@ export default function App() {
                         playClick(muted);
                         setFilterId(f.id);
                       }}
-                      className={`rounded-full px-3 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+                      className={`border-b-2 px-2 py-3 text-left text-xs font-semibold transition-all cursor-pointer ${
                         filterId === f.id
-                          ? "bg-[#895129] text-[#fefbea] shadow-sm"
-                          : "border border-[#895129]/25 bg-[#fefbea] text-[#895129] hover:bg-[#895129]/10"
+                          ? "border-[#895129] text-[#895129]"
+                          : "border-transparent text-[#895129]/70 hover:border-[#895129]/30 hover:text-[#895129]"
                       }`}
                     >
                       {f.name}
@@ -555,7 +513,7 @@ export default function App() {
                 <h2 className="text-xs font-bold uppercase tracking-wider text-[#895129]">
                   2. Layer Effects
                 </h2>
-                <div className="mt-3 space-y-2.5">
+                <div className="mt-2">
                   {[
                     { key: "grain", label: "Film Grain" },
                     { key: "lightLeak", label: "Light Leaks" },
@@ -570,7 +528,7 @@ export default function App() {
                           [fx.key]: !prev[fx.key],
                         }));
                       }}
-                      className="flex w-full items-center justify-between rounded-2xl border border-[#895129]/20 bg-[#fefbea]/80 px-4 py-3 text-sm font-medium text-[#4a2c16] hover:bg-[#895129]/5 transition-colors cursor-pointer"
+                      className="flex w-full items-center justify-between border-b border-[#895129]/20 py-3 text-sm font-medium text-[#4a2c16] hover:text-[#895129] transition-colors cursor-pointer"
                     >
                       <span>{fx.label}</span>
                       <span
@@ -596,7 +554,7 @@ export default function App() {
                     setPhotos([]);
                     setStep("pose");
                   }}
-                  className="rounded-full border border-[#895129]/30 px-5 py-2.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
+                  className="border border-[#895129]/30 px-5 py-2.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
                 >
                   ← Retake
                 </button>
@@ -605,7 +563,7 @@ export default function App() {
                     playClick(muted);
                     setStep("strip");
                   }}
-                  className="rounded-full bg-[#895129] px-7 py-2.5 text-xs font-semibold text-[#fefbea] shadow-md hover:bg-[#70401f] cursor-pointer"
+                  className="bg-[#895129] px-7 py-2.5 text-xs font-semibold text-[#fefbea] hover:bg-[#70401f] cursor-pointer"
                 >
                   Next: Strip Design →
                 </button>
@@ -619,11 +577,11 @@ export default function App() {
           <div className="grid w-full items-start gap-8 md:grid-cols-[1fr_1fr]">
             <div className="flex justify-center">{renderStripPreview()}</div>
 
-            <div className="rounded-3xl border border-[#895129]/15 bg-white/80 p-6 shadow-sm">
+            <div className="border-t border-[#895129]/20 pt-6 md:border-l md:border-t-0 md:pt-0 md:pl-8">
               <h2 className="text-xs font-bold uppercase tracking-wider text-[#895129]">
                 Pick Your Strip Design
               </h2>
-              <div className="mt-3 space-y-2.5">
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6">
                 {STRIP_DESIGNS.map((d) => (
                   <button
                     key={d.id}
@@ -631,14 +589,14 @@ export default function App() {
                       playClick(muted);
                       setDesignId(d.id);
                     }}
-                    className={`flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-left text-sm font-medium transition-all cursor-pointer ${
+                    className={`flex w-full items-center gap-3 border-b px-1 py-3 text-left text-sm font-medium transition-all cursor-pointer ${
                       designId === d.id
-                        ? "border-[#895129] bg-[#895129]/10 text-[#4a2c16] shadow-sm"
-                        : "border-[#895129]/20 bg-[#fefbea]/70 text-[#5c3d24] hover:bg-[#895129]/5"
+                        ? "border-[#895129] text-[#4a2c16]"
+                        : "border-[#895129]/20 text-[#5c3d24] hover:border-[#895129]/60"
                     }`}
                   >
                     <span
-                      className="h-8 w-8 shrink-0 rounded-lg border border-[#895129]/25 shadow-inner"
+                      className="h-8 w-8 shrink-0 border border-[#895129]/25"
                       style={d.previewStyle}
                     />
                     <span>{d.name}</span>
@@ -650,9 +608,9 @@ export default function App() {
                 <button
                   onClick={() => {
                     playClick(muted);
-                    setStep("tweak");
+                    setStep("edit");
                   }}
-                  className="rounded-full border border-[#895129]/30 px-5 py-2.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
+                  className="border border-[#895129]/30 px-5 py-2.5 text-xs font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
                 >
                   ← Back
                 </button>
@@ -661,7 +619,7 @@ export default function App() {
                     playClick(muted);
                     setStep("export");
                   }}
-                  className="rounded-full bg-[#895129] px-7 py-2.5 text-xs font-semibold text-[#fefbea] shadow-md hover:bg-[#70401f] cursor-pointer"
+                  className="bg-[#895129] px-7 py-2.5 text-xs font-semibold text-[#fefbea] hover:bg-[#70401f] cursor-pointer"
                 >
                   Next: Save &amp; Share →
                 </button>
@@ -678,15 +636,15 @@ export default function App() {
                 <img
                   src={stripPreviewUrl}
                   alt="Final Photoboo Strip"
-                  className="w-[240px] sm:w-[265px] rounded-lg shadow-xl border border-[#895129]/15"
+                  className="w-[240px] sm:w-[265px] border-y border-[#895129]/25"
                 />
               ) : (
                 renderStripPreview()
               )}
             </div>
 
-            <div className="rounded-3xl border border-[#895129]/15 bg-white/80 p-6 sm:p-7 shadow-sm">
-              <span className="inline-block rounded-full bg-[#895129] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#fefbea]">
+            <div className="border-t border-[#895129]/20 pt-6 md:border-l md:border-t-0 md:pt-0 md:pl-8">
+              <span className="inline-block border-b border-[#895129]/40 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#895129]">
                 Ready to save
               </span>
               <h2 className="mt-3 font-serif text-2xl font-bold text-[#895129]">
@@ -701,20 +659,20 @@ export default function App() {
                 <button
                   onClick={handleDownloadJpg}
                   disabled={isExporting}
-                  className="w-full rounded-full bg-[#895129] py-3 text-sm font-semibold text-[#fefbea] shadow-md hover:bg-[#70401f] disabled:opacity-60 cursor-pointer"
+                  className="w-full bg-[#895129] py-3 text-sm font-semibold text-[#fefbea] hover:bg-[#70401f] disabled:opacity-60 cursor-pointer"
                 >
                   {isExporting ? "Preparing..." : "Download JPG Strip"}
                 </button>
                 <button
                   onClick={handleDownloadGif}
                   disabled={isExporting}
-                  className="w-full rounded-full bg-[#5e3519] py-3 text-sm font-semibold text-[#fefbea] shadow-sm hover:bg-[#4a2812] disabled:opacity-60 cursor-pointer"
+                  className="w-full bg-[#5e3519] py-3 text-sm font-semibold text-[#fefbea] hover:bg-[#4a2812] disabled:opacity-60 cursor-pointer"
                 >
                   Download Animated GIF
                 </button>
                 <button
                   onClick={handleShare}
-                  className="w-full rounded-full border border-[#895129]/30 bg-[#fefbea] py-3 text-sm font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
+                  className="w-full border border-[#895129]/30 py-3 text-sm font-semibold text-[#895129] hover:bg-[#895129]/10 cursor-pointer"
                 >
                   Share to Phone / Apps
                 </button>
@@ -747,7 +705,7 @@ export default function App() {
       </main>
 
       <footer className="py-4 text-center text-xs text-[#895129]/60">
-        Photoboo v2 • 100% private &amp; client-side
+        Photoboo © 2026
       </footer>
 
       <WhatsNewModal
