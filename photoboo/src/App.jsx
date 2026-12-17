@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import WhatsNewModal, { shouldShowWhatsNew } from "./components/WhatsNewModal";
+import WhatsNewModal from "./components/WhatsNewModal";
 import { FILTERS, STRIP_DESIGNS } from "./utils/boothData";
 import { renderStripBlob, renderGifBlob } from "./utils/exportStrip";
 import {
@@ -18,7 +18,7 @@ const STEPS = [
 
 export default function App() {
   const [step, setStep] = useState("welcome"); // welcome | pose | tweak | strip | export
-  const [showWhatsNew, setShowWhatsNew] = useState(() => shouldShowWhatsNew());
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
   const [muted, setMuted] = useState(false);
 
   // Camera state
