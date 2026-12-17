@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import WhatsNewModal, { shouldShowWhatsNew } from "./components/WhatsNewModal";
+import WhatsNewModal from "./components/WhatsNewModal";
 import { FILTERS, STRIP_DESIGNS } from "./utils/boothData";
 import { renderStripBlob, renderGifBlob } from "./utils/exportStrip";
 import {
@@ -15,6 +15,14 @@ const STEPS = [
   { id: "strip", label: "Strip" },
   { id: "export", label: "Save" },
 ];
+
+const shouldShowWhatsNew = () => {
+  try {
+    return localStorage.getItem("photoboo_last_seen_version") !== "2.0.0";
+  } catch {
+    return true;
+  }
+};
 
 export default function App() {
   const [step, setStep] = useState("welcome"); // welcome | pose | edit | strip | export
@@ -74,12 +82,39 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (step === "pose") {
-      startCamera();
-    } else {
+    if (step !== "pose") {
       stopCamera();
+      return;
     }
-    return () => stopCamera();
+
+    let cancelled = false;
+    navigator.mediaDevices
+      .getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false,
+      })
+      .then((stream) => {
+        if (cancelled) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        streamRef.current = stream;
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setCameraError(
+            "Camera access was blocked. Close any floating bubbles/overlays, allow camera permission in your browser, and tap Retry."
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      stopCamera();
+    };
   }, [step]);
 
   // Generate preview image when entering export step
@@ -206,7 +241,7 @@ export default function App() {
   const renderStripPreview = (compact = false) => (
     <div
       className={`mx-auto rounded-lg p-2.5 shadow-lg border border-[#895129]/20 transition-all ${
-        compact ? "w-[145px]" : "w-[230px] sm:w-[250px]"
+        compact ? "w-[145px]" : "w-[220px] sm:w-[200px]"
       }`}
       style={activeDesign.previewStyle}
     >
@@ -371,7 +406,7 @@ export default function App() {
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-4 py-8 sm:px-6">
         {/* WELCOME */}
         {step === "welcome" && (
-          <div className="relative w-full">
+          <div className="relative w-full md:flex md:min-h-[500px] md:items-center">
             <div className="max-w-xl md:pr-[220px]">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#895129]/60">
                 Your pocket photo booth
@@ -382,7 +417,7 @@ export default function App() {
                 <span className="italic">Keep the strip.</span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-[#65482f]">
-                Four poses, a nostalgic filter, and an easiest way to capture your memories.
+                Four poses, nostalgic filters, and an easy way to capture your memories.
               </p>
               <div className="mt-7 flex items-center gap-4">
                 <button
@@ -397,7 +432,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mx-auto mt-8 rotate-[-3deg] transition-transform duration-300 hover:rotate-0 md:absolute md:right-[5.5rem] md:-top-6 md:mx-0 md:mt-0">
+            <div className="mx-auto mt-8 rotate-[-3deg] transition-transform duration-300 hover:rotate-0 md:absolute md:right-[5.5rem] md:top-1/2 md:mx-0 md:mt-0 md:-translate-y-1/2">
               {renderStripPreview(true)}
             </div>
           </div>
